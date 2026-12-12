@@ -97,3 +97,63 @@ model Application {
   @@index([submittedAt])
   @@index([ipHash, submittedAt])
 }
+
+// Campus Captain: a student who is Beacon's face on their campus (shares trips, helps organise group treks and trips).
+// Uses the same status flow as internship applications (SUBMITTED -> ... -> SELECTED / REJECTED).
+enum CaptainCity {
+  PUNE
+  MUMBAI
+  OTHER
+}
+
+enum CaptainReach {
+  UNDER_100
+  FROM_100_TO_300
+  FROM_300_TO_500
+  OVER_500
+}
+
+enum CaptainHours {
+  H2_4
+  H4_6
+  H6_PLUS
+}
+
+model CampusCaptainApplication {
+  id              String            @id @default(uuid())
+
+  fullName        String
+  collegeName     String
+  courseAndYear   String
+  city            CaptainCity
+  whatsapp        String
+  email           String
+  instagram       String?
+  clubs           String?
+  studentsReach   CaptainReach
+  organisedBefore String?           @db.Text
+  // Any of: Treks, Camping, Beach trips, Long trips, Pilgrimages
+  tripInterests   String[]          @default([])
+  hoursPerWeek    CaptainHours
+  whyCaptain      String            @db.Text
+  // They ticked "I agree to share trips only through official Beacon links and follow Beacon's guidelines".
+  agreedGuidelines Boolean          @default(false)
+
+  status          ApplicationStatus @default(SUBMITTED)
+
+  emailStatus     EmailStatus       @default(PENDING)
+  emailError      String?           @db.Text
+  emailSentAt     DateTime?
+
+  // Hashed (not raw) submitter IP, used only for the rate-limit query - never displayed.
+  ipHash          String?
+
+  submittedAt     DateTime          @default(now())
+  createdAt       DateTime          @default(now())
+  updatedAt       DateTime          @updatedAt
+
+  @@index([email])
+  @@index([status])
+  @@index([submittedAt])
+  @@index([ipHash, submittedAt])
+}

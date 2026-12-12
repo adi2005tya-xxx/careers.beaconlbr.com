@@ -33,3 +33,17 @@ export async function isRateLimited(ipHash: string): Promise<boolean> {
 
   return count >= MAX_SUBMISSIONS_PER_WINDOW
 }
+
+// Same idea for Campus Captain applications (their own table, so their own count).
+export async function isCaptainRateLimited(ipHash: string): Promise<boolean> {
+  if (ipHash === hashIp('unknown')) return false
+
+  const count = await prisma.campusCaptainApplication.count({
+    where: {
+      ipHash,
+      submittedAt: { gte: new Date(Date.now() - WINDOW_MS) },
+    },
+  })
+
+  return count >= MAX_SUBMISSIONS_PER_WINDOW
+}

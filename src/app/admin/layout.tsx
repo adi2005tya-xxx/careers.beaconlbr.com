@@ -18,9 +18,17 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
   return (
     <div className="min-h-screen bg-[var(--background)]">
       <header className="flex h-14 items-center justify-between border-b border-[var(--border)] bg-[var(--surface)] px-6">
-        <Link href="/admin/applications" className="text-sm font-bold text-[var(--beacon-navy)]">
-          Beacon Careers Admin
-        </Link>
+        <div className="flex items-center gap-5">
+          <Link href="/admin/applications" className="text-sm font-bold text-[var(--beacon-navy)]">
+            Beacon Careers Admin
+          </Link>
+          <Link href="/admin/applications" className="text-sm font-medium text-[var(--text-muted)] transition hover:text-[var(--beacon-teal)]">
+            Internships
+          </Link>
+          <Link href="/admin/campus-captains" className="text-sm font-medium text-[var(--text-muted)] transition hover:text-[var(--beacon-teal)]">
+            Campus Captains
+          </Link>
+        </div>
         <button
           onClick={handleLogout}
           className="flex items-center gap-1.5 text-sm font-medium text-[var(--text-muted)] transition hover:text-red-600"

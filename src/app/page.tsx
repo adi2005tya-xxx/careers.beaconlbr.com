@@ -1,3 +1,4 @@
+import SiteTabs from '@/components/landing/SiteTabs'
 import Hero from '@/components/landing/Hero'
 import BenefitsSection from '@/components/landing/BenefitsSection'
 import AboutBeacon from '@/components/landing/AboutBeacon'
@@ -10,6 +11,7 @@ import Footer from '@/components/landing/Footer'
 export default function HomePage() {
   return (
     <main>
+      <SiteTabs />
       <Hero />
       <BenefitsSection />
       <AboutBeacon />
