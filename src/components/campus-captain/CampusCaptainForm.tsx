@@ -211,10 +211,10 @@ export default function CampusCaptainForm() {
       <button
         type="submit"
         disabled={status === 'submitting'}
-        className="mt-6 flex w-full items-center justify-center gap-2 rounded-xl bg-[var(--beacon-teal)] px-6 py-3.5 text-sm font-bold text-white shadow-[0_12px_30px_-10px_rgba(0,151,166,0.55)] transition hover:-translate-y-0.5 hover:bg-[var(--beacon-cyan)] disabled:cursor-not-allowed disabled:translate-y-0 disabled:opacity-60 disabled:shadow-none"
+        className="mt-6 flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-orange-500 to-amber-400 px-6 py-4 text-base font-extrabold text-white shadow-[0_14px_32px_-10px_rgba(249,115,22,0.6)] transition hover:-translate-y-0.5 hover:brightness-110 disabled:cursor-not-allowed disabled:translate-y-0 disabled:opacity-60 disabled:shadow-none"
       >
         {status === 'submitting' && <Loader2 size={16} className="animate-spin" />}
-        {status === 'submitting' ? 'Submitting…' : 'Submit Application'}
+        {status === 'submitting' ? 'Submitting…' : 'Submit Application 🚀'}
       </button>
     </form>
   )
