@@ -1,5 +1,9 @@
 import type { Metadata } from 'next'
 import Image from 'next/image'
+import {
+  Wallet, Mountain, ScrollText, Award, Shirt, Briefcase, Megaphone, Compass, CalendarDays, MessageCircle,
+  ShieldCheck, Users, Check, Clock, MapPin, GraduationCap, ArrowRight,
+} from 'lucide-react'
 import SiteTabs from '@/components/landing/SiteTabs'
 import Reveal from '@/components/landing/Reveal'
 import Footer from '@/components/landing/Footer'
@@ -21,34 +25,39 @@ export const metadata: Metadata = {
   },
 }
 
-const TRIP_TYPES = ['🏔️ Treks', '⛺ Camping', '🏖️ Beach trips', '🛣️ Long trips', '🛕 Pilgrimages']
+const FACTS = [
+  { icon: GraduationCap, label: 'Role', value: 'Part-time student role' },
+  { icon: MapPin, label: 'Where', value: 'Pune & Mumbai colleges' },
+  { icon: Clock, label: 'Time', value: '3–5 hours a week' },
+  { icon: ShieldCheck, label: 'Trips', value: 'Run by verified planners' },
+]
 
-const HIGHLIGHTS = [
-  { emoji: '🎒', title: 'Bring your crew', text: 'Get your college together for treks and trips.' },
-  { emoji: '✅', title: 'Verified planners', text: 'Every trip is run by Beacon’s verified travel planners.' },
-  { emoji: '📣', title: 'Be the face', text: 'Share upcoming plans with your friends and classmates.' },
+const PILLARS = [
+  { icon: Users, title: 'Bring your crew', text: 'Get your college together for treks and trips.' },
+  { icon: ShieldCheck, title: 'Verified planners', text: 'Every trip is run by Beacon’s verified travel planners.' },
+  { icon: Megaphone, title: 'Be the face', text: 'Share upcoming plans with your friends and classmates.' },
 ]
 
 const DOES = [
-  { emoji: '📣', text: 'Share Beacon trips in your college groups and with friends' },
-  { emoji: '🧭', text: 'Help organise at least one group trip a month for your college' },
-  { emoji: '📅', text: 'Keep Beacon updated on your college’s schedule: exams, holidays, fests and long weekends' },
-  { emoji: '💬', text: 'Run your college’s Beacon WhatsApp community' },
+  { icon: Megaphone, text: 'Share Beacon trips in your college groups and with friends' },
+  { icon: Compass, text: 'Help organise at least one group trip a month for your college' },
+  { icon: CalendarDays, text: 'Keep Beacon updated on your college’s schedule: exams, holidays, fests and long weekends' },
+  { icon: MessageCircle, text: 'Run your college’s Beacon WhatsApp community' },
 ]
 
 const GETS = [
-  { emoji: '💰', title: 'Earn money', tone: 'from-emerald-400 to-teal-500' },
-  { emoji: '🏔️', title: 'Travel free*', tone: 'from-sky-400 to-blue-600' },
-  { emoji: '📜', title: 'Certificate & Letter of Recommendation', tone: 'from-violet-400 to-purple-600' },
-  { emoji: '⭐', title: 'Recognition as “Beacon Campus Captain”', tone: 'from-amber-300 to-orange-500' },
-  { emoji: '👕', title: 'Beacon merchandise*', tone: 'from-pink-400 to-rose-500' },
-  { emoji: '💼', title: 'Internship opportunity*', tone: 'from-cyan-400 to-teal-600' },
+  { icon: Wallet, title: 'Earn money' },
+  { icon: Mountain, title: 'Travel free*' },
+  { icon: ScrollText, title: 'Certificate & Letter of Recommendation' },
+  { icon: Award, title: 'Recognition as “Beacon Campus Captain”' },
+  { icon: Shirt, title: 'Beacon merchandise*' },
+  { icon: Briefcase, title: 'Internship opportunity*' },
 ]
 
 const STEPS = [
-  { n: '1', title: 'Apply', text: 'Fill the short form below. It takes about three minutes.' },
-  { n: '2', title: 'We get in touch', text: 'Our team reaches out to you on WhatsApp.' },
-  { n: '3', title: 'Start leading', text: 'Share trips, rally your college and run your Beacon community.' },
+  { n: '01', title: 'Apply', text: 'Fill the short form below. It takes about three minutes.' },
+  { n: '02', title: 'We get in touch', text: 'Our team reaches out to you on WhatsApp.' },
+  { n: '03', title: 'Start leading', text: 'Share trips, rally your college and run your Beacon community.' },
 ]
 
 const WHO = [
@@ -58,87 +67,92 @@ const WHO = [
   'Can give 3–5 hours a week',
 ]
 
+const GOLD = 'text-[#E3B866]'
+
 export default function CampusCaptainPage() {
   return (
     <main className="pb-20 md:pb-0">
       <SiteTabs />
 
-      {/* HERO: sunrise over the mountains */}
-      <section className="relative overflow-hidden bg-[linear-gradient(180deg,#00132b_0%,#002349_35%,#0b4f7a_62%,#f97316_135%)] px-6 pb-44 pt-16 text-white sm:pb-56 sm:pt-24">
+      {/* HERO: calm, dark, editorial */}
+      <section className="relative overflow-hidden bg-[#00152e] px-6 py-20 text-white sm:py-28">
         <div className="pointer-events-none absolute inset-0" aria-hidden="true">
-          <div className="cc-sun absolute left-1/2 top-[44%] h-[420px] w-[420px] -translate-x-1/2 rounded-full bg-[radial-gradient(circle,rgba(253,186,116,0.95)_0%,rgba(249,115,22,0.55)_35%,rgba(249,115,22,0)_70%)] blur-[6px] sm:h-[620px] sm:w-[620px]" />
-          <span className="cc-float absolute left-[6%] top-[18%] text-4xl sm:text-6xl">🏔️</span>
-          <span className="cc-float absolute right-[8%] top-[14%] text-3xl [animation-delay:1.2s] sm:text-5xl">⛺</span>
-          <span className="cc-float absolute left-[14%] top-[56%] hidden text-4xl [animation-delay:2.1s] sm:block">🌅</span>
-          <span className="cc-float absolute right-[12%] top-[52%] hidden text-5xl [animation-delay:0.6s] sm:block">🎒</span>
-          <svg className="absolute bottom-0 left-0 w-full" viewBox="0 0 1440 260" preserveAspectRatio="none" height="230">
-            <path d="M0 260V150l120-60 110 70 130-110 150 120 120-70 140 90 150-130 160 120 120-60 140 80V260Z" fill="#0b3b6f" opacity="0.75" />
-            <path d="M0 260V190l140-50 120 60 150-90 130 80 160-70 140 80 130-60 170 90 130-50 160 60V260Z" fill="#06284d" />
-            <path d="M0 260V225l200-35 190 40 220-45 210 40 220-40 200 35 200-30V260Z" fill="#00132b" />
-          </svg>
+          <div className="absolute -right-40 -top-40 h-[640px] w-[640px] rounded-full bg-[radial-gradient(circle,rgba(0,151,166,0.28)_0%,rgba(0,151,166,0)_65%)]" />
+          <div className="absolute -bottom-52 -left-40 h-[560px] w-[560px] rounded-full bg-[radial-gradient(circle,rgba(0,59,115,0.55)_0%,rgba(0,59,115,0)_65%)]" />
+          <div className="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-white/20 to-transparent" />
         </div>
 
-        <div className="relative mx-auto max-w-4xl text-center">
-          <div className="mb-8 flex justify-center">
-            <div className="rounded-2xl bg-white px-5 py-3.5 shadow-[0_20px_60px_-15px_rgba(0,0,0,0.5)]">
-              <Image src="/beacon-logo.png" alt="Beacon — Life Beyond Routine" width={300} height={300} className="h-20 w-20 object-contain sm:h-24 sm:w-24" priority />
+        <div className="relative mx-auto grid max-w-6xl items-center gap-14 lg:grid-cols-[1.25fr_1fr]">
+          <div>
+            <div className="mb-10 flex items-center gap-4">
+              <div className="rounded-xl bg-white p-2.5 shadow-[0_10px_30px_-12px_rgba(0,0,0,0.6)]">
+                <Image src="/beacon-logo.png" alt="Beacon — Life Beyond Routine" width={200} height={200} className="h-12 w-12 object-contain sm:h-14 sm:w-14" priority />
+              </div>
+              <span className="h-px w-10 bg-white/25" />
+              <span className="text-xs font-semibold uppercase tracking-[0.28em] text-white/60">Campus Captain</span>
+            </div>
+
+            <h1 className="text-5xl font-semibold leading-[1.04] tracking-tight sm:text-6xl lg:text-7xl">
+              Lead the trek.<br />
+              Be the <span className={GOLD}>Captain.</span>
+            </h1>
+            <p className="mt-6 max-w-lg text-lg leading-relaxed text-white/75 sm:text-xl">
+              Be Beacon&apos;s face on your campus.
+            </p>
+
+            <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:items-center">
+              <a
+                href="#apply"
+                className="group inline-flex items-center justify-center gap-2 rounded-xl bg-[var(--beacon-teal)] px-8 py-4 text-base font-semibold text-white shadow-[0_18px_40px_-16px_rgba(0,151,166,0.8)] transition hover:bg-[var(--beacon-cyan)]"
+              >
+                Apply as Campus Captain
+                <ArrowRight size={18} className="transition group-hover:translate-x-0.5" />
+              </a>
+              <a href="#perks" className="inline-flex items-center justify-center rounded-xl border border-white/20 px-8 py-4 text-base font-semibold text-white/90 transition hover:border-white/40 hover:bg-white/5">
+                See what you get
+              </a>
             </div>
           </div>
-          <p className="mb-6 inline-block rounded-full border border-white/25 bg-white/10 px-4 py-1.5 text-[11px] font-bold uppercase tracking-[0.18em] text-orange-200 backdrop-blur sm:text-xs">
-            🎒 Part-time · Student role · Pune &amp; Mumbai colleges
-          </p>
-          <h1 className="text-5xl font-black leading-[1.02] tracking-tight sm:text-7xl md:text-8xl">
-            Lead the trek.<br />
-            Be the <span className="bg-gradient-to-r from-amber-300 via-orange-400 to-pink-400 bg-clip-text text-transparent">Captain.</span>
-          </h1>
-          <p className="mx-auto mt-6 max-w-xl text-lg font-semibold text-white/90 sm:text-2xl">
-            Be Beacon&apos;s face on your campus.
-          </p>
-          <div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
-            <a
-              href="#apply"
-              className="cc-glow w-full rounded-2xl bg-gradient-to-r from-orange-500 to-amber-400 px-9 py-4 text-center text-lg font-extrabold text-white transition hover:-translate-y-0.5 hover:brightness-110 sm:w-auto"
-            >
-              Apply as Campus Captain 🚀
-            </a>
-            <a
-              href="#perks"
-              className="w-full rounded-2xl border border-white/30 bg-white/10 px-9 py-4 text-center text-base font-bold text-white backdrop-blur transition hover:bg-white/20 sm:w-auto"
-            >
-              See what you get
-            </a>
-          </div>
+
+          {/* At a glance */}
+          <dl className="rounded-2xl border border-white/10 bg-white/[0.04] p-2 backdrop-blur-sm">
+            {FACTS.map(({ icon: Icon, label, value }, i) => (
+              <div key={label} className={`flex items-center gap-4 px-5 py-4 ${i > 0 ? 'border-t border-white/10' : ''}`}>
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-white/10 bg-white/5 text-[#E3B866]">
+                  <Icon size={19} strokeWidth={1.6} />
+                </span>
+                <div>
+                  <dt className="text-[11px] font-semibold uppercase tracking-[0.2em] text-white/45">{label}</dt>
+                  <dd className="mt-0.5 text-base font-medium text-white">{value}</dd>
+                </div>
+              </div>
+            ))}
+          </dl>
         </div>
       </section>
 
-      {/* Scrolling strip of the kinds of trips */}
-      <div className="overflow-hidden bg-gradient-to-r from-orange-500 via-amber-400 to-pink-500 py-3.5 text-white" aria-hidden="true">
-        <div className="cc-marquee flex w-max gap-10 whitespace-nowrap text-sm font-black uppercase tracking-widest sm:text-base">
-          {[0, 1, 2, 3].map(k => (
-            <div key={k} className="flex gap-10">
-              {TRIP_TYPES.map(t => <span key={`${k}-${t}`}>{t}</span>)}
-            </div>
-          ))}
-        </div>
-      </div>
-
       {/* About */}
-      <section className="px-6 py-20">
-        <div className="mx-auto max-w-5xl">
+      <section className="px-6 py-24">
+        <div className="mx-auto max-w-6xl">
           <Reveal>
-            <h2 className="text-center text-3xl font-black tracking-tight text-[var(--beacon-navy)] sm:text-5xl">About the role</h2>
-            <p className="mx-auto mt-5 max-w-2xl text-center text-base leading-relaxed text-[var(--text-muted)] sm:text-lg">
-              As a Campus Captain, you&apos;ll bring your college together for treks and trips run by Beacon&apos;s verified travel planners,
-              and share upcoming plans with your friends and classmates.
-            </p>
+            <div className="grid gap-8 lg:grid-cols-[1fr_1.4fr] lg:gap-16">
+              <div>
+                <span className="text-xs font-semibold uppercase tracking-[0.25em] text-[var(--beacon-teal)]">The role</span>
+                <h2 className="mt-3 text-4xl font-semibold tracking-tight text-[var(--beacon-navy)] sm:text-5xl">About the role</h2>
+              </div>
+              <p className="text-lg leading-relaxed text-[var(--text-muted)]">
+                As a Campus Captain, you&apos;ll bring your college together for treks and trips run by Beacon&apos;s verified travel planners,
+                and share upcoming plans with your friends and classmates.
+              </p>
+            </div>
           </Reveal>
-          <div className="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-3">
-            {HIGHLIGHTS.map((h, i) => (
-              <Reveal key={h.title} delay={i * 80} className="h-full">
-                <div className="h-full rounded-3xl border border-orange-100 bg-gradient-to-br from-orange-50 to-white p-7 text-center shadow-[0_1px_2px_rgba(15,23,42,0.04)] transition duration-300 hover:-translate-y-1.5 hover:shadow-[0_24px_48px_-20px_rgba(249,115,22,0.35)]">
-                  <div className="text-5xl">{h.emoji}</div>
-                  <h3 className="mt-4 text-lg font-extrabold text-[var(--beacon-navy)]">{h.title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-[var(--text-muted)]">{h.text}</p>
+          <div className="mt-14 grid gap-px overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--border)] sm:grid-cols-3">
+            {PILLARS.map(({ icon: Icon, title, text }, i) => (
+              <Reveal key={title} delay={i * 80} className="h-full">
+                <div className="h-full bg-white p-8">
+                  <Icon size={26} strokeWidth={1.5} className="text-[var(--beacon-teal)]" />
+                  <h3 className="mt-5 text-lg font-semibold text-[var(--beacon-navy)]">{title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-[var(--text-muted)]">{text}</p>
                 </div>
               </Reveal>
             ))}
@@ -147,58 +161,62 @@ export default function CampusCaptainPage() {
       </section>
 
       {/* What you'll do */}
-      <section className="bg-[var(--beacon-navy)] px-6 py-20 text-white">
-        <div className="mx-auto max-w-5xl">
+      <section className="bg-[#00152e] px-6 py-24 text-white">
+        <div className="mx-auto max-w-6xl">
           <Reveal>
-            <h2 className="text-center text-3xl font-black tracking-tight sm:text-5xl">What you&apos;ll do</h2>
+            <span className={`text-xs font-semibold uppercase tracking-[0.25em] ${GOLD}`}>Responsibilities</span>
+            <h2 className="mt-3 text-4xl font-semibold tracking-tight sm:text-5xl">What you&apos;ll do</h2>
           </Reveal>
-          <div className="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2">
-            {DOES.map((d, i) => (
-              <Reveal key={d.text} delay={i * 70} className="h-full">
-                <div className="flex h-full items-start gap-4 rounded-3xl border border-white/10 bg-white/5 p-6 transition duration-300 hover:-translate-y-1 hover:border-orange-300/40 hover:bg-white/10">
-                  <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-orange-400 to-pink-500 text-2xl shadow-lg">{d.emoji}</span>
-                  <p className="pt-1 text-base font-semibold leading-relaxed text-white/95">{d.text}</p>
-                </div>
+          <ul className="mt-12 divide-y divide-white/10 border-y border-white/10">
+            {DOES.map(({ icon: Icon, text }, i) => (
+              <Reveal key={text} delay={i * 60}>
+                <li className="flex items-start gap-6 py-7 sm:items-center">
+                  <span className="w-10 shrink-0 text-2xl font-light tabular-nums text-white/30">{String(i + 1).padStart(2, '0')}</span>
+                  <Icon size={22} strokeWidth={1.5} className="mt-0.5 shrink-0 text-[#E3B866] sm:mt-0" />
+                  <p className="text-lg font-medium leading-snug text-white/90">{text}</p>
+                </li>
               </Reveal>
             ))}
-          </div>
+          </ul>
         </div>
       </section>
 
       {/* What you get */}
-      <section id="perks" className="scroll-mt-16 px-6 py-20">
-        <div className="mx-auto max-w-5xl">
+      <section id="perks" className="scroll-mt-16 px-6 py-24">
+        <div className="mx-auto max-w-6xl">
           <Reveal>
-            <h2 className="text-center text-3xl font-black tracking-tight text-[var(--beacon-navy)] sm:text-5xl">What you get</h2>
-            <p className="mt-3 text-center text-base font-semibold text-[var(--text-muted)]">Captains don&apos;t just organise. They earn, travel and grow.</p>
+            <span className="text-xs font-semibold uppercase tracking-[0.25em] text-[var(--beacon-teal)]">Benefits</span>
+            <h2 className="mt-3 text-4xl font-semibold tracking-tight text-[var(--beacon-navy)] sm:text-5xl">What you get</h2>
           </Reveal>
-          <div className="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {GETS.map((g, i) => (
-              <Reveal key={g.title} delay={(i % 3) * 80} className="h-full">
-                <div className="group relative h-full overflow-hidden rounded-3xl border border-[var(--border)] bg-white p-7 shadow-[0_1px_2px_rgba(15,23,42,0.04)] transition duration-300 hover:-translate-y-1.5 hover:shadow-[0_28px_52px_-22px_rgba(0,35,73,0.3)]">
-                  <div className={`absolute -right-6 -top-6 h-24 w-24 rounded-full bg-gradient-to-br ${g.tone} opacity-20 transition duration-300 group-hover:scale-150 group-hover:opacity-30`} />
-                  <div className={`relative flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br ${g.tone} text-3xl shadow-lg transition duration-300 group-hover:-rotate-6 group-hover:scale-110`}>{g.emoji}</div>
-                  <h3 className="relative mt-5 text-lg font-extrabold leading-snug text-[var(--beacon-navy)]">{g.title}</h3>
+          <div className="mt-12 grid gap-px overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--border)] sm:grid-cols-2 lg:grid-cols-3">
+            {GETS.map(({ icon: Icon, title }, i) => (
+              <Reveal key={title} delay={(i % 3) * 70} className="h-full">
+                <div className="group flex h-full items-center gap-5 bg-white p-8 transition hover:bg-[#f3fafb]">
+                  <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-[var(--border)] text-[var(--beacon-teal)] transition group-hover:border-[var(--beacon-teal)]/40">
+                    <Icon size={22} strokeWidth={1.5} />
+                  </span>
+                  <h3 className="text-base font-semibold leading-snug text-[var(--beacon-navy)]">{title}</h3>
                 </div>
               </Reveal>
             ))}
           </div>
-          <p className="mt-6 text-center text-xs text-[var(--text-muted)]">*Subject to performance and programme terms.</p>
+          <p className="mt-5 text-xs text-[var(--text-muted)]">*Subject to performance and programme terms.</p>
         </div>
       </section>
 
       {/* How it works */}
-      <section className="bg-gradient-to-b from-orange-50 to-white px-6 py-20">
-        <div className="mx-auto max-w-5xl">
+      <section className="border-y border-[var(--border)] bg-white px-6 py-24">
+        <div className="mx-auto max-w-6xl">
           <Reveal>
-            <h2 className="text-center text-3xl font-black tracking-tight text-[var(--beacon-navy)] sm:text-5xl">How it works</h2>
+            <span className="text-xs font-semibold uppercase tracking-[0.25em] text-[var(--beacon-teal)]">Process</span>
+            <h2 className="mt-3 text-4xl font-semibold tracking-tight text-[var(--beacon-navy)] sm:text-5xl">How it works</h2>
           </Reveal>
-          <div className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-3">
+          <div className="mt-12 grid gap-10 sm:grid-cols-3">
             {STEPS.map((s, i) => (
-              <Reveal key={s.n} delay={i * 90} className="h-full">
-                <div className="h-full rounded-3xl bg-white p-7 text-center shadow-[0_20px_44px_-24px_rgba(0,35,73,0.25)]">
-                  <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-br from-orange-500 to-amber-400 text-2xl font-black text-white shadow-lg">{s.n}</div>
-                  <h3 className="mt-4 text-lg font-extrabold text-[var(--beacon-navy)]">{s.title}</h3>
+              <Reveal key={s.n} delay={i * 90}>
+                <div className="border-t-2 border-[var(--beacon-teal)] pt-6">
+                  <span className="text-sm font-semibold tabular-nums tracking-widest text-[var(--beacon-teal)]">{s.n}</span>
+                  <h3 className="mt-3 text-xl font-semibold text-[var(--beacon-navy)]">{s.title}</h3>
                   <p className="mt-2 text-sm leading-relaxed text-[var(--text-muted)]">{s.text}</p>
                 </div>
               </Reveal>
@@ -208,18 +226,18 @@ export default function CampusCaptainPage() {
       </section>
 
       {/* Who can apply */}
-      <section className="px-6 py-20">
-        <div className="mx-auto max-w-3xl">
+      <section className="px-6 py-24">
+        <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-[1fr_1.4fr] lg:gap-16">
           <Reveal>
-            <h2 className="text-center text-3xl font-black tracking-tight text-[var(--beacon-navy)] sm:text-5xl">Is this you?</h2>
-            <p className="mt-3 text-center text-base font-semibold text-[var(--text-muted)]">Who can apply</p>
+            <span className="text-xs font-semibold uppercase tracking-[0.25em] text-[var(--beacon-teal)]">Eligibility</span>
+            <h2 className="mt-3 text-4xl font-semibold tracking-tight text-[var(--beacon-navy)] sm:text-5xl">Who can apply</h2>
           </Reveal>
-          <ul className="mt-10 space-y-3">
+          <ul className="space-y-1">
             {WHO.map((w, i) => (
               <Reveal key={w} delay={i * 60}>
-                <li className="flex items-center gap-4 rounded-2xl border border-[var(--border)] bg-white p-5 shadow-[0_1px_2px_rgba(15,23,42,0.04)]">
-                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-emerald-400 to-teal-500 text-lg font-black text-white">✓</span>
-                  <span className="text-base font-semibold text-[var(--text)]">{w}</span>
+                <li className="flex items-center gap-4 border-b border-[var(--border)] py-5">
+                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[var(--beacon-teal)]/10 text-[var(--beacon-teal)]"><Check size={15} strokeWidth={2.5} /></span>
+                  <span className="text-base font-medium text-[var(--text)]">{w}</span>
                 </li>
               </Reveal>
             ))}
@@ -228,11 +246,11 @@ export default function CampusCaptainPage() {
       </section>
 
       {/* Apply */}
-      <section id="apply" className="scroll-mt-16 bg-[linear-gradient(180deg,#f8fafc_0%,#e0f7fa_100%)] px-6 py-24">
+      <section id="apply" className="scroll-mt-16 bg-[#eef4f7] px-6 py-24">
         <div className="mx-auto max-w-2xl">
           <Reveal>
-            <span className="block text-center text-xs font-black uppercase tracking-[0.25em] text-orange-500">Ready to lead? 🎒</span>
-            <h2 className="mt-3 text-center text-3xl font-black tracking-tight text-[var(--beacon-navy)] sm:text-5xl">Become a Campus Captain</h2>
+            <span className="block text-center text-xs font-semibold uppercase tracking-[0.25em] text-[var(--beacon-teal)]">Apply</span>
+            <h2 className="mt-3 text-center text-4xl font-semibold tracking-tight text-[var(--beacon-navy)] sm:text-5xl">Become a Campus Captain</h2>
             <p className="mx-auto mt-4 max-w-md text-center text-sm text-[var(--text-muted)] sm:text-base">Takes about three minutes.</p>
           </Reveal>
           <Reveal delay={100}>
@@ -246,9 +264,9 @@ export default function CampusCaptainPage() {
       <Footer />
 
       {/* Phones: the apply button stays on screen */}
-      <div className="fixed inset-x-0 bottom-0 z-30 border-t border-white/20 bg-[var(--beacon-navy)]/95 p-3 backdrop-blur md:hidden">
-        <a href="#apply" className="block rounded-xl bg-gradient-to-r from-orange-500 to-amber-400 py-3 text-center text-sm font-extrabold text-white shadow-lg">
-          Apply as Campus Captain 🚀
+      <div className="fixed inset-x-0 bottom-0 z-30 border-t border-white/10 bg-[#00152e]/95 p-3 backdrop-blur md:hidden">
+        <a href="#apply" className="block rounded-xl bg-[var(--beacon-teal)] py-3 text-center text-sm font-semibold text-white">
+          Apply as Campus Captain
         </a>
       </div>
     </main>

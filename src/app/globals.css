@@ -55,33 +55,3 @@ html {
     transition: none;
   }
 }
-
-/* Campus Captain page: lively, but all of it is decoration and switches off for people who ask for less motion. */
-@keyframes cc-float {
-  0%, 100% { transform: translateY(0) rotate(-4deg); }
-  50% { transform: translateY(-14px) rotate(4deg); }
-}
-
-@keyframes cc-marquee {
-  from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
-}
-
-@keyframes cc-glow {
-  0%, 100% { box-shadow: 0 12px 34px -8px rgba(249, 115, 22, 0.55), 0 0 0 0 rgba(249, 115, 22, 0.45); }
-  50% { box-shadow: 0 16px 40px -8px rgba(249, 115, 22, 0.7), 0 0 0 12px rgba(249, 115, 22, 0); }
-}
-
-@keyframes cc-sun {
-  0%, 100% { transform: scale(1); opacity: 0.9; }
-  50% { transform: scale(1.06); opacity: 1; }
-}
-
-.cc-float { animation: cc-float 5.5s ease-in-out infinite; }
-.cc-marquee { animation: cc-marquee 28s linear infinite; }
-.cc-glow { animation: cc-glow 2.2s ease-in-out infinite; }
-.cc-sun { animation: cc-sun 6s ease-in-out infinite; }
-
-@media (prefers-reduced-motion: reduce) {
-  .cc-float, .cc-marquee, .cc-glow, .cc-sun { animation: none; }
-}
